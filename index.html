@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InkWoven — Bespoke Custom Clothing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     🎨 DESIGN TOKENS — Change colors & fonts here
+     ============================================================ -->
+<style>
+:root {
+  /* Brand Colors */
+  --color-bg:        #0a0a0a;
+  --color-surface:   #111111;
+  --color-surface-2: #1a1a1a;
+  --color-surface-3: #2a2a2a;
+  --color-cream:     #faf6f0;
+  --color-accent:    #c4451c;   /* Primary rust/ink */
+  --color-gold:      #e0a23b;   /* Secondary gold */
+  --color-text:      #f5f0eb;
+  --color-muted:     #c8c0b8;
+  --color-border:    rgba(255,255,255,0.08);
+
+  /* Typography */
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-serif:   'Playfair Display', serif;
+  --font-body:    'Outfit', sans-serif;
+
+  /* Spacing */
+  --section-pad: 100px 80px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* Transitions */
+  --transition: 0.25s ease;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+a { text-decoration: none; color: inherit; }
+button { font-family: var(--font-body); cursor: pointer; border: none; background: none; }
+ul { list-style: none; }
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+.container { max-width: 1440px; margin: 0 auto; }
+.section { padding: var(--section-pad); }
+
+.label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 12px;
+}
+.heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.5vw, 5rem);
+  line-height: 1;
+  letter-spacing: 2px;
+}
+.heading em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-accent);
+}
+.heading--light { color: var(--color-text); }
+.heading--dark  { color: var(--color-bg); }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  font-weight: 700;
+  font-size: 0.83rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+.btn--primary {
+  background: var(--color-accent);
+  color: #fff;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.btn--primary:hover {
+  background: #b33710;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(196,69,28,0.35);
+}
+.btn--outline {
+  border: 2px solid rgba(255,255,255,0.25);
+  color: var(--color-text);
+}
+.btn--outline:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+.btn--full { width: 100%; justify-content: center; border-radius: var(--radius-sm); }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  background: var(--color-bg);
+  border-bottom: 2px solid var(--color-accent);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 72px;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  letter-spacing: 3px;
+  color: var(--color-text);
+}
+.logo span { color: var(--color-accent); }
+
+.site-nav { display: flex; gap: 32px; align-items: center; }
+.site-nav a {
+  font-size: 0.83rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  transition: color var(--transition);
+}
+.site-nav a:hover { color: var(--color-accent); }
+
+.btn--header {
+  background: var(--color-accent);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  transition: var(--transition);
+}
+.btn--header:hover { background: var(--color-gold); transform: translateY(-1px); }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  margin-top: 72px;
+  min-height: calc(100vh - 72px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px 80px 80px;
+}
+.hero__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(196,69,28,0.12);
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  width: fit-content;
+  margin-bottom: 28px;
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 7vw, 7.5rem);
+  line-height: 0.92;
+  color: var(--color-text);
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+.hero__title .accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--color-accent);
+  display: block;
+}
+.hero__desc {
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  max-width: 440px;
+  margin-bottom: 44px;
+}
+.hero__ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero__stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 52px;
+  padding-top: 40px;
+  border-top: 1px solid var(--color-border);
+}
+.stat__num {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  color: var(--color-text);
+  line-height: 1;
+}
+.stat__label {
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Hero image panel */
+.hero__visual {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* 📸 IMAGE SLOT — hero right panel background */
+.hero__visual-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--color-surface);
+  /* Replace with: background-image: url('YOUR_HERO_IMAGE.jpg'); */
+}
+.hero__visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--color-bg) 0%, transparent 40%);
+}
+.hero__tshirt {
+  position: relative;
+  z-index: 2;
+  width: min(380px, 80%);
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-14px); }
+}
+
+/* ============================================================
+   MARQUEE TICKER
+   ============================================================ */
+.ticker {
+  background: var(--color-accent);
+  padding: 12px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker__track {
+  display: inline-flex;
+  animation: ticker 22s linear infinite;
+}
+.ticker__track span {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  color: #fff;
+  padding: 0 32px;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   CATEGORIES
+   ============================================================ */
+.categories { background: var(--color-cream); }
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.view-all {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--color-bg);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  transition: color var(--transition);
+}
+.view-all:hover { color: var(--color-accent); }
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.cat-card {
+  position: relative;
+  aspect-ratio: 3/4;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--color-bg);
+}
+/* 📸 IMAGE SLOT — category cards: set background-image on each .cat-card */
+/* Example: .cat-card:nth-child(1) { background-image: url('kurti.jpg'); } */
+.cat-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.2) 65%);
+  transition: opacity var(--transition);
+}
+.cat-card:hover .cat-card__overlay { opacity: 0.6; }
+.cat-card:hover .cat-card__img { transform: scale(1.05); }
+.cat-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.cat-card__badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+  z-index: 2;
+}
+.cat-card__badge--gold { background: var(--color-gold); color: #000; }
+.cat-card__info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  z-index: 2;
+}
+.cat-card__name {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--color-text);
+  line-height: 1;
+}
+.cat-card__sub {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* ============================================================
+   PRODUCTS SLIDER
+   ============================================================ */
+.products { background: var(--color-bg); padding: 80px 0; }
+.products__header { padding: 0 80px 48px; }
+
+.slider {
+  display: flex;
+  gap: 20px;
+  padding: 0 80px 4px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+.slider:active { cursor: grabbing; }
+.slider::-webkit-scrollbar { display: none; }
+
+.product-card {
+  flex: 0 0 260px;
+  background: var(--color-surface-3);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.product-card:hover { transform: translateY(-6px); }
+
+/* 📸 IMAGE SLOT — product card image area */
+.product-card__img {
+  height: 280px;
+  background: var(--color-surface-2);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Replace inner span with <img src="..." alt="..."> */
+}
+.product-card__img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.product-card__placeholder {
+  color: var(--color-muted);
+  font-size: 2rem;
+  z-index: 1;
+}
+.product-card__tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--color-gold);
+  color: #000;
+  font-weight: 700;
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  z-index: 2;
+}
+.product-card__body { padding: 16px; }
+.product-card__name {
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+.product-card__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.product-card__price {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--color-accent);
+}
+.product-card__add {
+  width: 34px;
+  height: 34px;
+  background: var(--color-accent);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-size: 1.2rem;
+  display: grid;
+  place-items: center;
+  transition: background var(--transition);
+}
+.product-card__add:hover { background: #b33710; }
+
+.slider-controls {
+  display: flex;
+  gap: 12px;
+  padding: 24px 80px 0;
+  justify-content: flex-end;
+}
+.slider-btn {
+  width: 44px;
+  height: 44px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  border-radius: 50%;
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+  transition: var(--transition);
+}
+.slider-btn:hover { background: var(--color-accent); border-color: var(--color-accent); }
+
+/* ============================================================
+   CUSTOMIZE STUDIO
+   ============================================================ */
+.studio { background: var(--color-cream); }
+.studio__intro {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 70px;
+}
+.studio__intro .heading { margin-bottom: 16px; }
+.studio__intro p { color: #555; }
+
+.studio__builder {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  background: var(--color-bg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  gap: 0;
+}
+
+/* Preview panel */
+.studio__preview {
+  padding: 48px;
+  background: #0f0f0f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+.view-tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--color-surface-2);
+  padding: 4px;
+  border-radius: 30px;
+}
+.view-tab {
+  padding: 6px 24px;
+  border-radius: 26px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  transition: var(--transition);
+}
+.view-tab.active { background: var(--color-accent); color: #fff; }
+.garment-preview svg { width: 260px; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.8)); }
+.preview-meta { font-size: 0.72rem; color: var(--color-muted); text-align: center; line-height: 1.7; }
+.preview-meta strong { color: var(--color-accent); }
+
+/* Form panel */
+.studio__form {
+  padding: 48px 40px;
+  max-height: 700px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-3) transparent;
+}
+.studio__form::-webkit-scrollbar { width: 4px; }
+.studio__form::-webkit-scrollbar-thumb { background: var(--color-surface-3); border-radius: 2px; }
+
+.form-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--color-text);
+  margin-bottom: 28px;
+}
+.form-group { margin-bottom: 20px; }
+.form-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 8px;
+}
+.form-input {
+  width: 100%;
+  background: var(--color-surface-2);
+  border: 1px solid #333;
+  color: white;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: border-color var(--transition);
+  resize: vertical;
+}
+.form-input:focus { outline: none; border-color: var(--color-accent); }
+
+/* Pill selectors */
+.pill-group, .swatch-group, .size-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill, .size-pill {
+  padding: 8px 14px;
+  border: 1px solid #333;
+  color: var(--color-muted);
+  border-radius: 30px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+.pill:hover, .size-pill:hover,
+.pill.active, .size-pill.active {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: rgba(196,69,28,0.1);
+}
+.swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.swatch:hover { transform: scale(1.1); }
+.swatch.active { border-color: white; transform: scale(1.12); box-shadow: 0 0 0 2px var(--color-accent); }
+
+.info-box {
+  background: rgba(196,69,28,0.08);
+  border-left: 3px solid var(--color-accent);
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  margin: 20px 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+.info-box strong { color: var(--color-text); }
+
+/* ============================================================
+   HOW IT WORKS
+   ============================================================ */
+.process { background: var(--color-bg); }
+.process__intro { text-align: center; margin-bottom: 60px; }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 24px;
+}
+.step { text-align: center; }
+.step__icon {
+  width: 80px;
+  height: 80px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 24px;
+  font-size: 2rem;
+}
+.step__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+.step__desc { color: var(--color-muted); font-size: 0.85rem; line-height: 1.5; }
+
+/* ============================================================
+   TESTIMONIALS
+   ============================================================ */
+.testimonials { background: var(--color-bg); overflow: hidden; padding-bottom: 80px; }
+.testimonials__header { padding: 80px 80px 40px; }
+.testimonials__track {
+  display: flex;
+  gap: 24px;
+  animation: scroll-left 35s linear infinite;
+  width: max-content;
+}
+.testimonials__track:hover { animation-play-state: paused; }
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.review-card {
+  flex: 0 0 300px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-surface-3);
+  border-radius: 20px;
+  padding: 24px;
+}
+.review-card__stars { color: var(--color-gold); margin-bottom: 12px; }
+.review-card__text {
+  color: var(--color-muted);
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+.review-card__author { display: flex; gap: 12px; align-items: center; }
+.review-card__avatar {
+  width: 40px;
+  height: 40px;
+  background: var(--color-accent);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #fff;
+  font-size: 0.9rem;
+}
+.review-card__name { font-weight: 600; font-size: 0.88rem; color: var(--color-text); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.site-footer {
+  background: #050505;
+  padding: 60px 80px 32px;
+  border-top: 1px solid var(--color-surface-2);
+}
+.footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 48px;
+}
+.footer__brand {}
+.footer__logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--color-text);
+}
+.footer__logo span { color: var(--color-accent); }
+.footer__desc {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  max-width: 260px;
+  margin: 12px 0 20px;
+  line-height: 1.6;
+}
+.footer__socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px;
+  height: 36px;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  transition: var(--transition);
+  color: var(--color-muted);
+}
+.social-btn:hover { background: var(--color-accent); color: #fff; }
+.footer__col h4 {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-bottom: 20px;
+}
+.footer__col li { margin-bottom: 10px; }
+.footer__col a {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  transition: color var(--transition);
+}
+.footer__col a:hover { color: var(--color-accent); }
+.footer__bottom {
+  border-top: 1px solid var(--color-surface-2);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.modal-backdrop.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--color-bg);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding: 48px 40px;
+  max-width: 460px;
+  text-align: center;
+  transform: translateY(20px);
+  transition: transform 0.3s;
+}
+.modal-backdrop.open .modal { transform: translateY(0); }
+.modal__icon { font-size: 2.5rem; margin-bottom: 16px; }
+.modal__title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--color-text);
+  margin-bottom: 12px;
+}
+.modal__body { color: var(--color-muted); line-height: 1.7; margin-bottom: 28px; }
+.modal__close {
+  background: var(--color-accent);
+  color: #fff;
+  padding: 14px 32px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+}
+.modal__close:hover { background: #b33710; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1200px) {
+  :root { --section-pad: 80px 48px; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .studio__builder { grid-template-columns: 1fr; }
+  .studio__form { max-height: none; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  :root { --section-pad: 60px 24px; }
+  .hero { grid-template-columns: 1fr; }
+  .hero__visual { display: none; }
+  .site-nav { display: none; }
+  .products__header, .slider, .slider-controls { padding-left: 24px; padding-right: 24px; }
+  .steps { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: 1fr; }
+  .testimonials__header { padding: 60px 24px 32px; }
+  .site-footer { padding: 48px 24px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     🔧 SITE CONFIG — Edit all content here, no need to dig into HTML
+     ============================================================ -->
+<script>
+/* ── BRAND ── */
+const BRAND = {
+  name:     "InkWoven",
+  tagline:  "Your Story, Woven in Ink",
+  desc:     "Premium custom T-shirts & Kurtis — your name, your art, your vibe. We design, print & deliver with love.",
+  email:    "Inkwoven03@gmail.com",
+  whatsapp: "https://wa.me/9250303655",
+  instagram:"https://instagram.com/inkwoven",
+};
+
+/* ── STATS (hero) ── */
+const STATS = [
+  { num: "1K+",  label: "Creations" },
+  { num: "100%", label: "Cotton Comfort" },
+  { num: "5★",   label: "Trustpilot" },
+];
+
+/* ── CATEGORIES ──
+   img: path or URL to your image. Leave "" for placeholder bg color.
+   badge: text or "" for none. badgeGold: true for gold badge. ── */
+const CATEGORIES = [
+  { name: "Women's Kurti", sub: "Flowy & elegant",   img: "assets/kurti.jpeg", badge: "Trending", badgeGold: false },
+  { name: "Oversized Tees",sub: "Men & Women",       img: "assets/t-shirt 8.jpeg", badge: "Popular",  badgeGold: false },
+  { name: "Couple Sets",   sub: "Custom duo",         img: "assets/team.png", badge: "",         badgeGold: false },
+  { name: "Team Uniforms", sub: "Startup & clubs",   img: "assets/teams.png", badge: "Bulk",     badgeGold: true  },
+];
+
+/* ── PRODUCTS ──
+   img: path/URL. emoji: fallback if no img. tag: ribbon text or "". ── */
+const PRODUCTS = [
+  { name: "Abstract Fire",  price: "₹599", emoji: "🔥", img: "assets/t-shirt 1.jpeg", tag: "Bestseller" },
+  { name: "Midnight Blue",  price: "₹899", emoji: "✨", img: "assets/t-shirt 2.jpeg", tag: ""           },
+  { name: "Eco Green",      price: "₹649", emoji: "🌿", img: "assets/t-shirt 3.jpeg", tag: ""           },
+  { name: "Desert Glow",    price: "₹699", emoji: "🏆", img: "assets/t-shirt 4.jpeg", tag: ""           },
+  { name: "Neon Nights",    price: "₹749", emoji: "💜", img: "assets/t-shirt 5.jpeg", tag: "New"        },
+  { name: "Sunrise Kurti",  price: "₹949", emoji: "🌅", img: "assets/t-shirt 6.jpeg", tag: ""           },
+];
+
+/* ── CUSTOMIZER OPTIONS ── */
+const GARMENT_TYPES = [
+  { label: "Men's Tee",   value: "T-Shirt (Men)",   tshirt: true  },
+  { label: "Women's Tee", value: "T-Shirt (Women)", tshirt: true  },
+  { label: "Kurti",       value: "Kurti",            tshirt: false },
+];
+const COLORS = [
+  { hex: "#1e1e1e", name: "Black"  },
+  { hex: "#f5f0eb", name: "White"  },
+  { hex: "#c4451c", name: "Rust"   },
+  { hex: "#2d6a4f", name: "Forest" },
+  { hex: "#1a1a6e", name: "Navy"   },
+  { hex: "#8b5cf6", name: "Violet" },
+];
+const SIZES = ["S", "M", "L", "XL", "XXL"];
+
+/* ── PROCESS STEPS ── */
+const STEPS = [
+  { icon: "🎨", title: "1. Share Idea",    desc: "Fill the design form with text, color & size." },
+  { icon: "💬", title: "2. We Confirm",    desc: "Our team chats on WhatsApp/IG for final clarity." },
+  { icon: "🖨️", title: "3. Print & Craft", desc: "High-quality DTF/Screen printing on premium fabric." },
+  { icon: "🚚", title: "4. Delivered",     desc: "Pan-India fast shipping to your door." },
+];
+
+/* ── TESTIMONIALS ── */
+const REVIEWS = [
+  { stars: 5, text: "InkWoven nailed my custom Kurti! The print was sharp and fabric super soft.",         name: "Ananya S." },
+  { stars: 5, text: "Ordered 15 tees for my startup. They handled everything perfectly, even last minute.", name: "Raghav M." },
+  { stars: 5, text: "My design came out exactly how I imagined! Great support team throughout.",            name: "Priya K."  },
+  { stars: 4, text: "Oversized tee with back print is my new favorite. Will definitely order again.",       name: "Saurabh V." },
+  { stars: 5, text: "Best custom kurti I've received. The embroidery detail was immaculate.",               name: "Neha T."   },
+  { stars: 5, text: "Quick delivery, zero quality issues. My whole team is happy with the prints.",         name: "Arjun D."  },
+];
+
+/* ── TICKER ITEMS ── */
+const TICKER_ITEMS = [
+  "CUSTOM T-SHIRTS", "DESIGNER KURTIS", "YOUR NAME YOUR BRAND",
+  "UNISEX STYLES", "BULK ORDERS", "INSTAGRAM PRINT READY", "FREE DESIGN SUPPORT",
+];
+
+/* ── FOOTER LINKS ── */
+const FOOTER_LINKS = {
+  Explore: [
+    { label: "T-Shirts",    href: "#" },
+    { label: "Kurtis",      href: "#" },
+    { label: "Bulk Orders", href: "#" },
+  ],
+  Support: [
+    { label: "Size Guide",   href: "#" },
+    { label: "Track Order",  href: "#" },
+    { label: "Contact",      href: "#" },
+  ],
+  Studio: [
+    { label: "Instagram",            href: BRAND.instagram },
+    { label: "WhatsApp",             href: BRAND.whatsapp  },
+    { label: `Email: ${BRAND.email}`,href: `mailto:${BRAND.email}` },
+  ],
+};
+</script>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="logo" id="logoText"></a>
+    <nav class="site-nav">
+      <a href="#categories">Studio</a>
+      <a href="#customize">Customize</a>
+      <a href="#designs">Gallery</a>
+      <a href="#about">Process</a>
+    </nav>
+    <a href="#customize" class="btn--header">✧ Start Creating</a>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="home">
+  <div class="hero__content">
+    <div class="hero__tag">Handcrafted · Ink on Fabric</div>
+    <h1 class="hero__title" id="heroTitle"></h1>
+    <p class="hero__desc" id="heroDesc"></p>
+    <div class="hero__ctas">
+      <a href="#customize" class="btn btn--primary">✎ Design Now</a>
+      <a href="#categories" class="btn btn--outline">Explore Styles</a>
+    </div>
+    <div class="hero__stats" id="heroStats"></div>
+  </div>
+  <div class="hero__visual">
+    <!--
+      📸 HERO IMAGE:
+      Option A — Background image (set in CSS: .hero__visual-bg { background-image: url('...') })
+      Option B — Replace the SVG below with <img src="your-model.jpg" alt="..." style="width:100%;height:100%;object-fit:cover;">
+    -->
+    <div class="hero__visual-bg"></div>
+    <div class="hero__visual-overlay"></div>
+    <svg class="hero__tshirt" viewBox="0 0 200 220" fill="none">
+      <path d="M60 20 C65 10 80 5 100 5 C120 5 135 10 140 20 L175 50 L155 70 L145 60 L145 200 L55 200 L55 60 L45 70 L25 50 Z" fill="#c4451c"/>
+      <text x="100" y="125" fill="white" font-family="'Bebas Neue'" font-size="20" text-anchor="middle" letter-spacing="3">INKWOVEN</text>
+      <text x="100" y="148" fill="rgba(255,255,255,0.5)" font-size="8" text-anchor="middle" letter-spacing="2">EST. 2024</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ============================================================
+     TICKER
+     ============================================================ -->
+<div class="ticker">
+  <div class="ticker__track" id="tickerTrack"></div>
+</div>
+
+<!-- ============================================================
+     CATEGORIES
+     ============================================================ -->
+<section class="section categories" id="categories">
+  <div class="section-header">
+    <div>
+      <span class="label">Collections</span>
+      <h2 class="heading heading--dark">Shop by <em>Category</em></h2>
+    </div>
+    <a href="#" class="view-all">All →</a>
+  </div>
+  <!--
+    📸 CATEGORY IMAGES:
+    To add images to category cards, either:
+    a) Set data-img attribute on .cat-card: data-img="path/to/image.jpg"
+    b) Add CSS: .cat-grid > :nth-child(1) { background-image: url('...'); }
+    Images are rendered as CSS backgrounds via the renderCategories() function below.
+  -->
+  <div class="cat-grid" id="catGrid"></div>
+</section>
+
+<!-- ============================================================
+     PRODUCTS SLIDER
+     ============================================================ -->
+<section class="products" id="designs">
+  <div class="products__header">
+    <span class="label">Ready to wear</span>
+    <h2 class="heading heading--light">Signature <em>Styles</em></h2>
+  </div>
+  <!--
+    📸 PRODUCT IMAGES:
+    Set img: "path/to/image.jpg" in the PRODUCTS config array above.
+    If img is empty, the emoji fallback is shown.
+  -->
+  <div class="slider" id="productSlider"></div>
+  <div class="slider-controls">
+    <button class="slider-btn" id="sliderPrev" aria-label="Previous">←</button>
+    <button class="slider-btn" id="sliderNext" aria-label="Next">→</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     CUSTOMIZE STUDIO
+     ============================================================ -->
+<section class="section studio" id="customize">
+  <div class="studio__intro">
+    <span class="label">InkWoven Studio</span>
+    <h2 class="heading heading--dark">Customize Your <em>Masterpiece</em></h2>
+    <p>Front, back, sleeves — ekdum personal. Fill the form and our team will craft your design. WhatsApp confirmation before printing.</p>
+  </div>
+
+  <div class="studio__builder">
+    <!-- Live Preview -->
+    <div class="studio__preview">
+      <span class="label" style="color: var(--color-muted);">Live Preview</span>
+      <div class="view-tabs">
+        <button class="view-tab active" data-view="front">Front</button>
+        <button class="view-tab" data-view="back">Back</button>
+      </div>
+      <div class="garment-preview">
+        <svg id="garmentSVG" viewBox="0 0 200 220">
+          <path id="garmentPath"
+            d="M65 25 C70 12 85 7 100 7 C115 7 130 12 135 25 L170 55 L150 72 L140 62 L140 200 L60 200 L60 62 L50 72 L30 55 Z"
+            fill="#1e1e1e"/>
+          <!-- Front text -->
+          <g id="frontView">
+            <text id="prevFrontLine1" x="100" y="118" text-anchor="middle"
+              fill="white" font-family="'Bebas Neue'" font-size="16" letter-spacing="3"></text>
+            <text id="prevFrontLine2" x="100" y="140" text-anchor="middle"
+              fill="rgba(255,255,255,0.5)" font-size="8" letter-spacing="2"></text>
+          </g>
+          <!-- Back text -->
+          <g id="backView" visibility="hidden">
+            <text id="prevBackText" x="100" y="125" text-anchor="middle"
+              fill="white" font-family="'Bebas Neue'" font-size="14" letter-spacing="2"></text>
+          </g>
+        </svg>
+      </div>
+      <p class="preview-meta" id="previewMeta"></p>
+    </div>
+
+    <!-- Order Form -->
+    <div class="studio__form">
+      <h3 class="form-title">Design Details</h3>
+
+      <div class="form-group">
+        <label class="form-label">Garment Type</label>
+        <div class="pill-group" id="typePills"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Color</label>
+        <div class="swatch-group" id="colorSwatches"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Size</label>
+        <div class="size-group" id="sizePills"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Front Text / Design Idea</label>
+        <textarea class="form-input" id="inputFront" rows="2"
+          placeholder="Your slogan, name, or describe your design..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Back Text (Optional)</label>
+        <textarea class="form-input" id="inputBack" rows="2"
+          placeholder="Back design / Instagram handle"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Print Name</label>
+        <input class="form-input" id="inputPrintName"
+          placeholder="e.g. Riya, Team Phoenix, @mybrand">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Your Full Name *</label>
+        <input class="form-input" id="inputName" placeholder="Full name">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">WhatsApp / Phone *</label>
+        <input class="form-input" id="inputPhone" placeholder="+91 9876543210">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Delivery Address *</label>
+        <textarea class="form-input" id="inputAddress" rows="2"
+          placeholder="House / Street / City / PIN"></textarea>
+      </div>
+
+      <div class="info-box">
+        <strong>✧ Personal Touch —</strong> We'll message you on WhatsApp / Instagram to confirm your exact design before we print anything.
+      </div>
+
+      <button class="btn btn--primary btn--full" id="submitBtn"
+        style="margin-top:8px; border-radius: var(--radius-sm);">
+        📦 Submit Custom Order
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROCESS
+     ============================================================ -->
+<section class="section process" id="about">
+  <div class="process__intro">
+    <span class="label">How it works</span>
+    <h2 class="heading heading--light">From <em>Your Mind</em> to Fabric</h2>
+  </div>
+  <div class="steps" id="stepsGrid"></div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="testimonials">
+  <div class="testimonials__header">
+    <span class="label">Stories</span>
+    <h2 class="heading heading--light">Loved by <em>Creators</em></h2>
+  </div>
+  <div class="testimonials__track" id="reviewsTrack"></div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="footer__grid" id="footerGrid"></div>
+  <div class="footer__bottom">
+  <span>© 2025 InkWoven — All rights reserved.</span>
+  <span>Design your story ✦</span>
+  <span style="font-family: var(--font-body); font-size: 0.75rem; letter-spacing: 1.5px; color: var(--color-muted); opacity: 0.6;">
+    Designed & Developed by <span style="font-family: var(--font-display); letter-spacing: 2px; color: var(--color-accent); font-size: 0.88rem;">Vineet Chakrawarti</span>
+  </span>
+</div>
+</footer>
+
+<!-- ============================================================
+     ORDER SUCCESS MODAL
+     ============================================================ -->
+<div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modal__icon">✨</div>
+    <h2 class="modal__title">Order Placed!</h2>
+    <p class="modal__body">
+      Thank you! Our team will reach out on WhatsApp/Instagram within 12 hours to finalize your custom masterpiece. No worries — we'll sort every detail together.
+    </p>
+    <button class="modal__close" id="modalClose">Got it, excited! 🎉</button>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     🛠️ APP LOGIC — Minimal JS, purely driven by config above
+     ============================================================ -->
+<script>
+/* ── State ── */
+const state = {
+  view:  "front",
+  color: COLORS[0],
+  size:  "M",
+  type:  GARMENT_TYPES[0],
+};
+
+/* ── Helpers ── */
+const $  = id => document.getElementById(id);
+const el = (tag, cls, html) => {
+  const e = document.createElement(tag);
+  if (cls)  e.className = cls;
+  if (html) e.innerHTML = html;
+  return e;
+};
+
+/* ── Render: Logo ── */
+function renderLogo() {
+  const [first, ...rest] = BRAND.name;
+  $("logoText").innerHTML = `${first}${BRAND.name.slice(1,-1)}<span>${BRAND.name.slice(-1)}</span>`;
+  // Simpler: just split at a fixed point
+  $("logoText").innerHTML = `Ink<span>Woven</span>`;
+}
+
+/* ── Render: Hero ── */
+function renderHero() {
+  const [word1, ...rest] = BRAND.tagline.split(",");
+  $("heroTitle").innerHTML = `${word1},<span class="accent">${rest.join(",")}</span>`;
+  $("heroDesc").textContent  = BRAND.desc;
+  $("heroStats").innerHTML   = STATS.map(s => `
+    <div>
+      <div class="stat__num">${s.num}</div>
+      <div class="stat__label">${s.label}</div>
+    </div>`).join("");
+}
+
+/* ── Render: Ticker ── */
+function renderTicker() {
+  const items = [...TICKER_ITEMS, ...TICKER_ITEMS]; // double for seamless loop
+  $("tickerTrack").innerHTML = items.map(t =>
+    `<span>${t}</span><span style="opacity:0.5">✦</span>`
+  ).join("");
+}
+
+/* ── Render: Categories ── */
+function renderCategories() {
+  $("catGrid").innerHTML = CATEGORIES.map(c => `
+    <div class="cat-card" style="${c.img ? `background-image:url('${c.img}');background-size:cover;background-position:center;` : `background-color:var(--color-surface-3);`}">
+      ${c.badge ? `<div class="cat-card__badge ${c.badgeGold ? 'cat-card__badge--gold' : ''}">${c.badge}</div>` : ""}
+      <div class="cat-card__overlay"></div>
+      <div class="cat-card__info">
+        <div class="cat-card__name">${c.name}</div>
+        <div class="cat-card__sub">${c.sub}</div>
+      </div>
+    </div>`).join("");
+}
+
+/* ── Render: Products ── */
+function renderProducts() {
+  $("productSlider").innerHTML = PRODUCTS.map(p => `
+    <div class="product-card">
+      <div class="product-card__img">
+        ${p.img
+          ? `<img src="${p.img}" alt="${p.name}">`
+          : `<span class="product-card__placeholder">${p.emoji}</span>`}
+        ${p.tag ? `<span class="product-card__tag">${p.tag}</span>` : ""}
+      </div>
+      <div class="product-card__body">
+        <div class="product-card__name">${p.name}</div>
+        <div class="product-card__row">
+          <div class="product-card__price">${p.price}</div>
+          <button class="product-card__add" onclick="scrollTo('customize')" aria-label="Customize">+</button>
+        </div>
+      </div>
+    </div>`).join("");
+}
+
+/* ── Render: Customizer Controls ── */
+function renderControls() {
+  // Type pills
+  $("typePills").innerHTML = GARMENT_TYPES.map((t, i) => `
+    <button class="pill ${i === 0 ? 'active' : ''}"
+      data-type="${i}">${t.label}</button>`).join("");
+
+  // Color swatches
+  $("colorSwatches").innerHTML = COLORS.map((c, i) => `
+    <button class="swatch ${i === 0 ? 'active' : ''}"
+      data-color="${i}"
+      style="background:${c.hex};"
+      title="${c.name}"
+      aria-label="${c.name}"></button>`).join("");
+
+  // Size pills
+  $("sizePills").innerHTML = SIZES.map(s => `
+    <button class="size-pill ${s === 'M' ? 'active' : ''}"
+      data-size="${s}">${s}</button>`).join("");
+
+  updatePreview();
+}
+
+/* ── Render: Steps ── */
+function renderSteps() {
+  $("stepsGrid").innerHTML = STEPS.map(s => `
+    <div class="step">
+      <div class="step__icon">${s.icon}</div>
+      <div class="step__title">${s.title}</div>
+      <p class="step__desc">${s.desc}</p>
+    </div>`).join("");
+}
+
+/* ── Render: Reviews (doubled for infinite scroll) ── */
+function renderReviews() {
+  const cards = [...REVIEWS, ...REVIEWS].map(r => `
+    <div class="review-card">
+      <div class="review-card__stars">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</div>
+      <p class="review-card__text">"${r.text}"</p>
+      <div class="review-card__author">
+        <div class="review-card__avatar">${r.name[0]}</div>
+        <div class="review-card__name">${r.name}</div>
+      </div>
+    </div>`).join("");
+  $("reviewsTrack").innerHTML = cards;
+}
+
+/* ── Render: Footer ── */
+function renderFooter() {
+  const cols = Object.entries(FOOTER_LINKS).map(([title, links]) => `
+    <div class="footer__col">
+      <h4>${title}</h4>
+      <ul>${links.map(l => `<li><a href="${l.href}">${l.label}</a></li>`).join("")}</ul>
+    </div>`).join("");
+
+  $("footerGrid").innerHTML = `
+    <div class="footer__brand">
+      <div class="footer__logo">Ink<span>Woven</span></div>
+      <p class="footer__desc">Crafting identity through custom clothing — made in India with passion.</p>
+      <div class="footer__socials">
+        <a href="${BRAND.instagram}" class="social-btn" aria-label="Instagram">📸</a>
+        <a href="${BRAND.whatsapp}"  class="social-btn" aria-label="WhatsApp">💬</a>
+        <a href="mailto:${BRAND.email}" class="social-btn" aria-label="Email">✉️</a>
+      </div>
+    </div>
+    ${cols}`;
+}
+
+/* ── Live Preview ── */
+const KURTI_PATH  = "M65 20 C68 8 82 5 100 5 C118 5 132 8 135 20 L170 50 L152 66 L140 56 L140 210 L60 210 L60 56 L48 66 L30 50 Z";
+const TSHIRT_PATH = "M65 25 C70 12 85 7 100 7 C115 7 130 12 135 25 L170 55 L150 72 L140 62 L140 200 L60 200 L60 62 L50 72 L30 55 Z";
+
+function updatePreview() {
+  // Color
+  $("garmentPath").setAttribute("fill", state.color.hex);
+
+  // Text color based on luminance
+  const hex = state.color.hex.replace("#","");
+  const r = parseInt(hex.slice(0,2),16), g = parseInt(hex.slice(2,4),16), b = parseInt(hex.slice(4,6),16);
+  const lum = (r*299 + g*587 + b*114) / 1000;
+  const textColor = lum > 128 ? "#000" : "#fff";
+
+  // Shape
+  const isKurti = state.type.value === "Kurti";
+  $("garmentPath").setAttribute("d", isKurti ? KURTI_PATH : TSHIRT_PATH);
+
+  // Front / back visibility
+  $("frontView").setAttribute("visibility", state.view === "front" ? "visible" : "hidden");
+  $("backView").setAttribute("visibility",  state.view === "back"  ? "visible" : "hidden");
+
+  // Front text
+  const frontVal  = $("inputFront")?.value || "";
+  const lines     = frontVal.split("\n");
+  $("prevFrontLine1").textContent = lines[0]?.slice(0,22).toUpperCase() || "";
+  $("prevFrontLine2").textContent = lines[1]?.slice(0,28) || "";
+  $("prevFrontLine1").setAttribute("fill", textColor);
+  $("prevFrontLine2").setAttribute("fill", lum > 128 ? "rgba(0,0,0,0.5)" : "rgba(255,255,255,0.5)");
+
+  // Back text
+  $("prevBackText").textContent = ($("inputPrintName")?.value || "").slice(0,24).toUpperCase();
+  $("prevBackText").setAttribute("fill", textColor);
+
+  // Meta
+  $("previewMeta").innerHTML = `
+    Color: <strong>${state.color.name}</strong> &nbsp;|&nbsp;
+    Size: <strong>${state.size}</strong> &nbsp;|&nbsp;
+    Type: <strong>${state.type.value}</strong>`;
+}
+
+/* ── Event Delegation for form controls ── */
+function bindControls() {
+  // View tabs
+  document.querySelectorAll(".view-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".view-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.view = btn.dataset.view;
+      updatePreview();
+    });
+  });
+
+  // Type pills
+  $("typePills").addEventListener("click", e => {
+    const btn = e.target.closest(".pill");
+    if (!btn) return;
+    $("typePills").querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.type = GARMENT_TYPES[+btn.dataset.type];
+    updatePreview();
+  });
+
+  // Color swatches
+  $("colorSwatches").addEventListener("click", e => {
+    const btn = e.target.closest(".swatch");
+    if (!btn) return;
+    $("colorSwatches").querySelectorAll(".swatch").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.color = COLORS[+btn.dataset.color];
+    updatePreview();
+  });
+
+  // Size pills
+  $("sizePills").addEventListener("click", e => {
+    const btn = e.target.closest(".size-pill");
+    if (!btn) return;
+    $("sizePills").querySelectorAll(".size-pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.size = btn.dataset.size;
+    updatePreview();
+  });
+
+  // Live text update
+  $("inputFront").addEventListener("input", updatePreview);
+  $("inputPrintName").addEventListener("input", updatePreview);
+
+  // Submit
+  $("submitBtn").addEventListener("click", submitOrder);
+  $("modalClose").addEventListener("click", () => $("successModal").classList.remove("open"));
+  $("successModal").addEventListener("click", e => {
+    if (e.target === $("successModal")) $("successModal").classList.remove("open");
+  });
+}
+
+/* ── Product Slider ── */
+function bindSlider() {
+  const track = $("productSlider");
+  let isDragging = false, startX = 0, scrollStart = 0;
+
+  track.addEventListener("mousedown", e => {
+    isDragging = true;
+    startX = e.pageX - track.offsetLeft;
+    scrollStart = track.scrollLeft;
+    track.style.cursor = "grabbing";
+  });
+  document.addEventListener("mouseup", () => {
+    isDragging = false;
+    track.style.cursor = "grab";
+  });
+  track.addEventListener("mousemove", e => {
+    if (!isDragging) return;
+    e.preventDefault();
+    track.scrollLeft = scrollStart - (e.pageX - track.offsetLeft - startX) * 1.2;
+  });
+
+  $("sliderNext").addEventListener("click", () => track.scrollBy({ left: 290, behavior: "smooth" }));
+  $("sliderPrev").addEventListener("click", () => track.scrollBy({ left: -290, behavior: "smooth" }));
+}
+
+/* ── Submit Order ── */
+function submitOrder() {
+  const name    = $("inputName").value.trim();
+  const phone   = $("inputPhone").value.trim();
+  const address = $("inputAddress").value.trim();
+  const front   = $("inputFront").value.trim();
+
+  if (!name || !phone || !address || !front) {
+    // Highlight missing fields
+    [$("inputName"), $("inputPhone"), $("inputAddress"), $("inputFront")].forEach(inp => {
+      if (!inp.value.trim()) {
+        inp.style.borderColor = "var(--color-accent)";
+        inp.addEventListener("input", () => inp.style.borderColor = "", { once: true });
+      }
+    });
+    return;
+  }
+  $("successModal").classList.add("open");
+}
+
+/* ── Smooth scroll helper ── */
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+}
+
+/* ── Init ── */
+function init() {
+  renderLogo();
+  renderHero();
+  renderTicker();
+  renderCategories();
+  renderProducts();
+  renderControls();
+  renderSteps();
+  renderReviews();
+  renderFooter();
+  bindControls();
+  bindSlider();
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+
+</body>
+</html>
